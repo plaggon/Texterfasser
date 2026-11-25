@@ -1,5 +1,9 @@
 #include "MainWindow.h"
+<<<<<<< HEAD
 #include "ui_editorWindow.h"
+=======
+#include "EditorWindow.h"
+>>>>>>> 1f84a43f82a6d11e479f6a2be67e1930307cd526
 #include "QtWidgets/QFileDialog"
 #include <QtWidgets/QLabel>
 #include <QtWidgets/QMenu>
@@ -12,19 +16,27 @@
 #include <vector>
 #include <QDir>
 #include <QUrl>
+<<<<<<< HEAD
 #include <QToolButton>
 #include <QList>
 #include "Tab.h"
 #include <QObject>
 #include <iostream>
+=======
+#include <QList>
+>>>>>>> 1f84a43f82a6d11e479f6a2be67e1930307cd526
 
 MainWindow::MainWindow(QWidget *parent) : QMainWindow(parent) 
 {
     ui.setupUi(this);
 
+<<<<<<< HEAD
     //delete the dummy tabs from tabWidget
     ui.tabWidget->removeTab(ui.tabWidget->indexOf(ui.start_tab0));
     ui.tabWidget->removeTab(ui.tabWidget->indexOf(ui.start_tab1));
+=======
+    QWidget *central = new QWidget(this);
+>>>>>>> 1f84a43f82a6d11e479f6a2be67e1930307cd526
 
     QWidget* plusTab = new QWidget();
     plusTab->setDisabled(true);
@@ -88,9 +100,28 @@ void MainWindow::connectActions(QToolButton *plusButton) {
     
     QObject::connect(ui.tabWidget, &QTabWidget::tabCloseRequested, this, &MainWindow::removeTab);
 
+<<<<<<< HEAD
     QObject::connect(ui.button_newFile, &QAction::triggered, this, &MainWindow::promptNewImg);
 
     QObject::connect(ui.button_openFile, &QAction::triggered, this, &MainWindow::promptOpenImg);
+=======
+void MainWindow::openFileExplorer() {
+
+    QFileDialog dialog(this);
+    QList<QUrl> selected_files;
+
+    dialog.setNameFilter(tr("Images (*.png *.jpg)"));
+    dialog.setAcceptMode(QFileDialog::AcceptOpen);
+    dialog.setFileMode(QFileDialog::AnyFile);
+    dialog.setDirectory(QDir::homePath());
+    dialog.exec();
+
+    selected_files = dialog.selectedUrls();
+
+    EditorWindow *file_editor = new EditorWindow(this, &selected_files[0]);
+    file_editor->show();
+
+>>>>>>> 1f84a43f82a6d11e479f6a2be67e1930307cd526
 }
 
 
