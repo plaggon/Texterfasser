@@ -2,18 +2,15 @@
 #include <QUrl>
 #include <string>
 #include <QFile>
+#include "ui_editorTab.h"
 
 EditorTab::EditorTab(QUrl* filePath = nullptr) {
 
     ui.setupUi(this);
     
-    if (filePath != nullptr) {
-        currentImageFromPath = pixRead(filePath->toLocalFile().toStdString().c_str());
+    setCurrentUrl(filePath);
 
-        ui.textEdit->setPlainText(filePath->toString());
-
-        QObject::connect(ui.generateButton, &QPushButton::clicked, this, &EditorTab::generateText);
-    }
+    QObject::connect(ui.generateButton, &QPushButton::clicked, this, &EditorTab::generateText);
 }
 
 EditorTab::~EditorTab() {
@@ -22,17 +19,25 @@ EditorTab::~EditorTab() {
 }
 
 void EditorTab::setCurrentUrl(QUrl* url_pointer) {
-    //delete filePath;
+
     filePath = url_pointer;
 
     if (filePath != nullptr) {
-
         currentImageFromPath = pixRead(filePath->toLocalFile().toStdString().c_str());
-        printf(filePath->toString().toStdString().c_str());
     }
+    
+    else {
+        currentImageFromPath = nullptr;
+    }
+
+    
 }
 
 void EditorTab::generateText() {
+
+    if (currentImageFromPath == nullptr) return;
+
+
     char *outText;
 
     tesseract::TessBaseAPI *api = new tesseract::TessBaseAPI();
@@ -46,8 +51,6 @@ void EditorTab::generateText() {
 
     outText = api->GetUTF8Text();
     ui.textEdit->setPlainText(outText);
-
-    printf(outText);
 
     api->End();
     pixDestroy(&currentImageFromPath);
