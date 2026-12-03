@@ -1,7 +1,6 @@
 #include "MainWindow.h"
 #include "ui_editorWindow.h"
 
-#include "EditorWindow.h"
 #include "QtWidgets/QFileDialog"
 #include <QtWidgets/QLabel>
 #include <QtWidgets/QMenu>
@@ -30,8 +29,6 @@ MainWindow::MainWindow(QWidget *parent) : QMainWindow(parent)
     //delete the dummy tabs from tabWidget
     ui.tabWidget->removeTab(ui.tabWidget->indexOf(ui.start_tab0));
     ui.tabWidget->removeTab(ui.tabWidget->indexOf(ui.start_tab1));
-
-    QWidget *central = new QWidget(this);
 
     QWidget* plusTab = new QWidget();
     plusTab->setDisabled(true);
