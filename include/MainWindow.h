@@ -10,6 +10,7 @@ class MainWindow : public QMainWindow {
         explicit MainWindow(QWidget *parent = nullptr);
 
     private:
+
         Ui::EditorWindow ui;
         void connectActions(QToolButton *plusButton);               //take in pointers to variables not defined in the members
 

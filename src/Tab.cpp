@@ -3,6 +3,9 @@
 #include <string>
 #include <QFile>
 #include "ui_editorTab.h"
+#include <thread>
+#include "MainWindow.h"
+#include <QMetaObject>
 
 EditorTab::EditorTab(QUrl* filePath = nullptr) {
 
@@ -37,7 +40,21 @@ void EditorTab::generateText() {
 
     if (currentImageFromPath == nullptr) return;
 
+    std::thread worker{asyncTesseractCall, currentImageFromPath, this->ui.textEdit};
 
+    worker.detach();
+
+    //asyncTesseractCall(currentImageFromPath);
+
+    //std::thread worker(&EditorTab::asyncTesseractCall, this, std::ref(currentImageFromPath));
+    //worker.detach();
+
+    //worker.detach();
+}
+
+
+
+void asyncTesseractCall(Pix* img, QTextEdit* txt_edit) {
     char *outText;
 
     tesseract::TessBaseAPI *api = new tesseract::TessBaseAPI();
@@ -47,13 +64,18 @@ void EditorTab::generateText() {
         exit(1);
     }
 
-    api->SetImage(currentImageFromPath);
+    api->SetImage(img);
 
     outText = api->GetUTF8Text();
-    ui.textEdit->setPlainText(outText);
+
+    QString qText = QString(outText);
+    QString &qTextr = qText;
+    
+    QMetaObject::invokeMethod(txt_edit, "setPlainText", Qt::QueuedConnection, qTextr);
+    //ui.textEdit->setPlainText(outText);
+    //printf(outText);
 
     api->End();
-    pixDestroy(&currentImageFromPath);
     delete api;
     delete [] outText;
 }
